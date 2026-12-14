@@ -1,0 +1,15 @@
+name: Idea
+description: Something you'd like Ghost OS, a plugin or the app to do
+labels: [idea]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: About
+      placeholder: Ghost menu / a plugin / the app
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea, and what you'd use it for
+    validations:
+      required: true

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost OS patcher</title>
+<meta name="description" content="Builds Ghost OS with the plugins you pick into the official Roland SP-404MKII firmware, in your browser. Nothing is uploaded.">
+<style>
+:root {
+  --paper: #f1f0ec;
+  --ink: #16181a;
+  --text: #3a3e42;
+  --quiet: #6a6f74;
+  --line: rgba(22, 24, 26, 0.16);
+  --card: #ffffff;
+  --accent: #2f5d50;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(47, 93, 80, 0.10);
+  --ok: #2f7d4f;
+  --bad: #b3361f;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: 0.92em; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 36px 28px 64px; }
+
+header { display: flex; align-items: center; gap: 14px; }
+.logo { width: 40px; height: 40px; background: var(--ink); display: grid; place-items: center; flex: none; }
+.logo canvas { width: 32px; height: 32px; image-rendering: pixelated; }
+header h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--quiet); font-size: 14px; }
+
+.facts { margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.facts div { padding: 10px 14px 12px 0; }
+.facts div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.facts dt { font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--quiet); }
+.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 650; }
+.lede { margin: 18px 0 0; color: var(--text); max-width: 70ch; }
+
+section.step { margin-top: 40px; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; }
+.num { font-size: 20px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.01em; }
+.sub { margin: 0 0 16px; color: var(--text); }
+
+.plugins { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.plugin { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; user-select: none; transition: border-color .12s, box-shadow .12s; }
+.plugin:hover { border-color: rgba(22, 24, 26, 0.35); }
+.plugin.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--card); }
+.plugin.locked { cursor: default; }
+.plugin input { position: absolute; opacity: 0; pointer-events: none; }
+.plugin:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon { width: 52px; height: 52px; background: var(--ink); border-radius: 6px; display: grid; place-items: center; }
+.icon canvas { width: 40px; height: 40px; image-rendering: pixelated; }
+.ptitle { display: flex; align-items: baseline; gap: 8px; }
+.ptitle b { font-size: 16px; }
+.ptitle span { font: 12px var(--mono); color: var(--quiet); }
+.blurb { margin: 3px 0 0; font-size: 14px; color: var(--text); line-height: 1.45; }
+.tag { display: inline-block; margin-top: 8px; padding: 1px 7px; border-radius: 99px; font: 11.5px/1.6 var(--mono); background: var(--ink); color: var(--paper); }
+.tag.need { background: transparent; color: var(--quiet); border: 1px solid var(--line); }
+.check { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--accent-ink); }
+.plugin.on .check { background: var(--accent); border-color: var(--accent); }
+.plugin.on .check::after { content: '✓'; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; font-size: 14px; color: var(--quiet); }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+.drop { display: block; width: 100%; padding: 26px 20px; text-align: center; border: 1.5px dashed rgba(22, 24, 26, 0.35); border-radius: 8px; background: var(--card); cursor: pointer; font: inherit; color: inherit; }
+.drop:hover, .drop.over { border-color: var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--card); }
+.drop.good { border-style: solid; border-color: var(--ok); }
+.drop.bad { border-style: solid; border-color: var(--bad); }
+.drop b { display: block; font-size: 16px; }
+.drop small { color: var(--quiet); }
+
+.status { margin: 12px 0 0; padding: 10px 14px; border-radius: 6px; background: var(--card); border-left: 3px solid var(--line); font-size: 14.5px; overflow-wrap: anywhere; }
+.status.ok { border-left-color: var(--ok); }
+.status.bad { border-left-color: var(--bad); color: var(--bad); }
+.status:empty { display: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { appearance: none; border: 0; border-radius: 7px; padding: 11px 18px; font: 600 15px system-ui, sans-serif; background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.summary { font-size: 14px; color: var(--text); }
+
+.result { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.result:empty { display: none; }
+.meter { padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.meter dt { font: 11px var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--quiet); }
+.meter dd { margin: 4px 0 0; font-weight: 650; }
+.bar { height: 6px; margin-top: 8px; background: rgba(22, 24, 26, 0.08); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+
+ol.howto { margin: 0; padding-left: 20px; color: var(--text); }
+ol.howto li { margin: 4px 0; }
+.sums { margin: 14px 0 0; font-size: 13px; color: var(--quiet); }
+.sums dt { font-weight: 600; color: var(--text); }
+.sums dd { margin: 0 0 8px; font-family: var(--mono); overflow-wrap: anywhere; }
+.warn { margin: 18px 0 0; padding: 14px 16px; border: 1px solid rgba(179, 54, 31, 0.35); border-left: 3px solid var(--bad); border-radius: 6px; background: var(--card); font-size: 14.5px; color: var(--text); }
+.warn b { color: var(--ink); }
+.warn ul { margin: 6px 0 0; padding-left: 18px; }
+.warn li { margin: 2px 0; }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.app { padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.app.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.app b { font-size: 16px; }
+.app .files { display: flex; flex-wrap: wrap; gap: 8px; }
+.app .btn { padding: 8px 14px; font-size: 14px; }
+.app small { color: var(--quiet); font-size: 13px; line-height: 1.45; }
+details.note { margin-top: 12px; font-size: 14px; color: var(--text); }
+details.note summary { cursor: pointer; color: var(--accent); }
+details.note pre { margin: 8px 0 0; padding: 10px 12px; background: var(--ink); color: var(--paper); border-radius: 6px; font: 13px/1.5 var(--mono); overflow-x: auto; }
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--quiet); }
+
+@media (max-width: 640px) {
+  .wrap { padding: 24px 16px 48px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+  section.step { grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; }
+  .result { grid-template-columns: 1fr; }
+  .apps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" data-repo="azzerial/ghost-os-snapshots">
+  <header>
+    <div class="logo"><canvas id="logo" width="16" height="16"></canvas></div>
+    <div>
+      <h1>Ghost OS patcher</h1>
+      <p>Ghost OS and the plugins you pick, built into the SP-404MKII firmware in your browser</p>
+    </div>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Release</dt><dd data-kit="release">…</dd></div>
+    <div><dt>Ghost OS</dt><dd data-kit="version">…</dd></div>
+    <div><dt>Firmware</dt><dd data-kit="firmware">…</dd></div>
+    <div><dt>Built</dt><dd data-kit="released">…</dd></div>
+  </dl>
+  <p class="lede">Your firmware file never leaves your computer: the page links Ghost OS and your plugins
+    and patches them into Roland's file right here. This is a beta for testers: keep the official
+    firmware at hand to go back.</p>
+  <div class="warn">
+    <b>Before you start</b>
+    <ul>
+      <li>Ghost OS is an unofficial beta, not made or supported by Roland. Installing it may void your warranty. You use it at your own risk.</li>
+      <li>Only firmware <b data-kit="firmware-version-short">5.52</b> works: the page checks your file and refuses anything else.</li>
+      <li>Keep Roland's official update at hand. Installing it the same way gives you the stock SP-404MKII back.</li>
+      <li>Back up your SD card (projects, samples) before trying a beta.</li>
+    </ul>
+  </div>
+
+  <section class="step">
+    <span class="num">1</span>
+    <div>
+      <h2>Pick your plugins</h2>
+      <p class="sub">Plugins that need Studio's sounds bring Studio with them.</p>
+      <div class="plugins" id="plugins"><p class="summary">Loading the plugins…</p></div>
+      <div class="toolbar">
+        <button class="linkbtn" type="button" id="all">Select all</button>
+        <button class="linkbtn" type="button" id="none">Clear</button>
+        <span id="picked"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="num">2</span>
+    <div>
+      <h2>Choose your firmware file</h2>
+      <p class="sub">The official <b data-kit="firmware-name">SP404MKII_APP1.bin</b> from Roland's system update
+        <span data-kit="firmware-version"></span>. Unzip Roland's download first.</p>
+      <input type="file" id="file" accept=".bin" hidden>
+      <button type="button" class="drop" id="drop">
+        <b id="dropBig">Drop SP404MKII_APP1.bin here</b>
+        <small id="dropSmall">or click to choose</small>
+      </button>
+      <p class="status" id="fwStatus"></p>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="num">3</span>
+    <div>
+      <h2>Build and download</h2>
+      <div class="actions">
+        <button type="button" class="btn" id="build" disabled>Build firmware</button>
+        <a class="btn" id="download" download="SP404MKII_APP1.bin" hidden>Download SP404MKII_APP1.bin</a>
+        <span class="summary" id="buildHint">Pick your plugins and choose the firmware file first.</span>
+      </div>
+      <p class="status" id="buildStatus"></p>
+      <dl class="result" id="result"></dl>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="num">4</span>
+    <div>
+      <h2>Install it</h2>
+      <ol class="howto">
+        <li>Format an SD card as FAT32 and copy only the downloaded <code>SP404MKII_APP1.bin</code> to the top of the card.</li>
+        <li>With the SP-404MKII off, insert the card, hold <b>SHIFT</b>, power on, and press the <b>VALUE</b> knob (Roland's update mode).</li>
+        <li>Wait until the update reports success, then power the unit off and on.</li>
+        <li>Open Ghost OS with <b>REMAIN + SUB PAD</b>. To start with every plugin off, hold <b>REMAIN + SUB PAD</b> while powering on (safe mode).</li>
+        <li>To go back, install Roland's untouched <code>SP404MKII_APP1.bin</code> the same way.</li>
+      </ol>
+      <dl class="sums" id="sums"></dl>
+    </div>
+  </section>
+
+  <section class="step">
+    <span class="num">5</span>
+    <div>
+      <h2>Get the Companion app</h2>
+      <p class="sub">See the SP's screen on your computer, record it, change plugin settings, back up a plugin's files.
+        Connect the SP-404MKII with USB.</p>
+      <div class="apps" id="apps"><p class="summary">Looking for the latest app…</p></div>
+      <p class="status" id="appStatus"></p>
+      <details class="note">
+        <summary>macOS says the app "can't be opened" or "is damaged"</summary>
+        <p>The beta app isn't signed by Apple. After moving it to Applications, open it once from
+          <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>, or run in Terminal:</p>
+        <pre>xattr -dr com.apple.quarantine "/Applications/Ghost Companion.app"</pre>
+      </details>
+      <details class="note">
+        <summary>Windows says "Windows protected your PC"</summary>
+        <p>The beta app isn't signed. Click <b>More info &gt; Run anyway</b>.</p>
+      </details>
+      <details class="note">
+        <summary>Linux: the app doesn't find the SP</summary>
+        <p>Your user needs access to serial ports. On Debian / Ubuntu, then log out and in again:</p>
+        <pre>sudo usermod -aG dialout $USER</pre>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    Ghost OS is an independent project, not made or endorsed by Roland. SP-404MKII is a product of Roland Corporation.
+    Use it at your own risk. Your firmware file is never uploaded: the page links precompiled objects
+    (<code>kit/</code>) with <code>ghostlink.js</code>, in your browser.
+    <span id="repoLinks"></span>
+  </footer>
+</div>
+<script src="ghostlink.js"></script>
+<script src="patcher.js"></script>
+<script src="apps.js"></script>
+</body>
+</html>

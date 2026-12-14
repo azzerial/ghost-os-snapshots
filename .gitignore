@@ -1,0 +1,5 @@
+node_modules/
+dist/
+target/
+companion-app/src-tauri/gen/
+.DS_Store

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Patcher
+    url: https://azzerial.github.io/ghost-os-snapshots/
+    about: Build your firmware

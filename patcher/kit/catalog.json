@@ -1,0 +1,223 @@
+{
+ "format": 1,
+ "plugins": [
+  {
+   "id": "studio",
+   "title": "Studio",
+   "version": "1.2.0",
+   "blurb": "Shapes the 8 synths and 16 drums that every studio plugin plays: Orbit, Chords, Garden and Cassette all hear your changes at once.",
+   "icon": [
+    0,
+    0,
+    2048,
+    5120,
+    4608,
+    8448,
+    8444,
+    8194,
+    16386,
+    16385,
+    16385,
+    65535,
+    0,
+    8736,
+    8736,
+    0
+   ],
+   "provides": [
+    {
+     "name": "studio.kit",
+     "major": 1,
+     "minor": 0
+    }
+   ],
+   "requires": [],
+   "file": "plugins/studio.o",
+   "bytes": 42952,
+   "sha256": "c5d50ccc81bba0f7b20bdeccda543f941c61175fbebcddc063d3def1d13ebb2a",
+   "needs": []
+  },
+  {
+   "id": "cassette",
+   "title": "Cassette",
+   "version": "0.5.0",
+   "blurb": "A 4-track tape looper: play studio's sounds or the SP-404's own pads onto a tape that loops, overdub, and bend it all with tape effects.",
+   "icon": [
+    15420,
+    16962,
+    39321,
+    42405,
+    42405,
+    39321,
+    16962,
+    15420,
+    4104,
+    4080,
+    0,
+    65535,
+    32769,
+    46701,
+    32769,
+    65535
+   ],
+   "provides": [],
+   "requires": [
+    {
+     "name": "studio.kit",
+     "major": 1,
+     "minor": 0
+    }
+   ],
+   "file": "plugins/cassette.o",
+   "bytes": 38768,
+   "sha256": "c90f1f01944c8ab6fbe0b0457ad8d2d99921e7d69c895a4bd03ca346c45dd04c",
+   "needs": [
+    "studio"
+   ]
+  },
+  {
+   "id": "chords",
+   "title": "Chords",
+   "version": "2.6.1",
+   "blurb": "A chord machine: each pad plays a chord of the key, voiced to flow into the next, with styles, a bass note and a looping chord sequence.",
+   "icon": [
+    132,
+    4228,
+    4484,
+    4492,
+    12300,
+    12288,
+    0,
+    65535,
+    45913,
+    45913,
+    45913,
+    45913,
+    37449,
+    37449,
+    37449,
+    65535
+   ],
+   "provides": [],
+   "requires": [
+    {
+     "name": "studio.kit",
+     "major": 1,
+     "minor": 0
+    }
+   ],
+   "file": "plugins/chords.o",
+   "bytes": 44408,
+   "sha256": "1ad28a67e71c692c7b8a31a27d7c340d4f76dcb2d7da3b1f42ded5509ab58cd9",
+   "needs": [
+    "studio"
+   ]
+  },
+  {
+   "id": "garden",
+   "title": "Garden",
+   "version": "2.4.0",
+   "blurb": "A living, generative music garden: plant seeds on the pads and the trees grow, sing, age and fall through the seasons.",
+   "icon": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    14,
+    57375,
+    61471,
+    61727,
+    62094,
+    57604,
+    16644,
+    17156,
+    16644,
+    65535,
+    0
+   ],
+   "provides": [],
+   "requires": [
+    {
+     "name": "studio.kit",
+     "major": 1,
+     "minor": 0
+    }
+   ],
+   "file": "plugins/garden.o",
+   "bytes": 84736,
+   "sha256": "0103c7084037f5ee55d1fc95339f8146cc677ed1e08f2c9ac46bd99a425e0010",
+   "needs": [
+    "studio"
+   ]
+  },
+  {
+   "id": "orbit",
+   "title": "Orbit",
+   "version": "2.0.0",
+   "blurb": "A 4-track step sequencer: each track has a studio sound, its own effects and 4 pattern variants you can play alone or chain.",
+   "icon": [
+    0,
+    0,
+    0,
+    960,
+    3134,
+    2066,
+    4110,
+    4108,
+    12344,
+    28904,
+    19344,
+    32304,
+    960,
+    0,
+    0,
+    0
+   ],
+   "provides": [],
+   "requires": [
+    {
+     "name": "studio.kit",
+     "major": 1,
+     "minor": 0
+    }
+   ],
+   "file": "plugins/orbit.o",
+   "bytes": 39828,
+   "sha256": "c3449fa0d4e728e7ec47191f0bf04fb6057e0c7e11538db8a59c898ab62af31f",
+   "needs": [
+    "studio"
+   ]
+  },
+  {
+   "id": "padrush",
+   "title": "Pad Rush",
+   "version": "0.4.0",
+   "blurb": "A four-pad rhythm game: hit pads 1-4 as the notes reach the rings, in time with a synth band playing along.",
+   "icon": [
+    1344,
+    1344,
+    2336,
+    4368,
+    4432,
+    4368,
+    8456,
+    16644,
+    19716,
+    19716,
+    33026,
+    0,
+    61166,
+    61166,
+    0,
+    65535
+   ],
+   "provides": [],
+   "requires": [],
+   "file": "plugins/padrush.o",
+   "bytes": 41192,
+   "sha256": "3414ede5b46d9f2bfecb4290f7caec304adc8eafecc427e47c4fbf6cb5953c29",
+   "needs": []
+  }
+ ]
+}

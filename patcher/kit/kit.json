@@ -1,0 +1,292 @@
+{
+ "format": 1,
+ "generated_by": "sdk/src/tools/build_ghost.py --emit-kit",
+ "version": "SA01",
+ "firmware": {
+  "version": "5.52",
+  "sha256": "4a3d67711e14dcc97d50249a4eee7dd6df0251a2f37757cbbe2556c233730d80",
+  "size": 2652672
+ },
+ "flash_base": 1611137024,
+ "flash_size": 524288,
+ "ram_base": 2203296528,
+ "ram_size": 1048572,
+ "heap_start": 2204345100,
+ "audio_safe": [
+  "audio_dsp",
+  "clock_dsp",
+  "engine_dsp",
+  "libc",
+  "midi_dsp",
+  "param_dsp"
+ ],
+ "fast_safe": [
+  "gfx",
+  "gfx3d",
+  "gfx3d_particles",
+  "gfx3d_text",
+  "gfx3d_water",
+  "gfx_font",
+  "gfx_fx",
+  "gfx_shade",
+  "libc"
+ ],
+ "audio_desc": {
+  "size": 64,
+  "fields": {
+   "8": "process",
+   "12": "on_message",
+   "16": "block"
+  }
+ },
+ "core": [
+  "core/entry.o",
+  "core/core.o",
+  "core/format.o",
+  "core/libc.o",
+  "core/keys.o",
+  "core/input.o",
+  "core/screen.o",
+  "core/settings.o",
+  "core/services.o",
+  "core/gfx.o",
+  "core/gfx_font.o",
+  "core/gfx3d.o",
+  "core/gfx3d_water.o",
+  "core/gfx3d_text.o",
+  "core/gfx3d_particles.o",
+  "core/gfx_shade.o",
+  "core/gfx_fx.o",
+  "core/fs.o",
+  "core/persist.o",
+  "core/overlay.o",
+  "core/store.o",
+  "core/job.o",
+  "core/file.o",
+  "core/bin.o",
+  "core/crc.o",
+  "core/inject.o",
+  "core/led.o",
+  "core/ktask.o",
+  "core/gsys.o",
+  "core/gwork.o",
+  "core/audio_rt.o",
+  "core/audio_dsp.o",
+  "core/param.o",
+  "core/param_dsp.o",
+  "core/gclock.o",
+  "core/clock_dsp.o",
+  "core/midi.o",
+  "core/midi_dsp.o",
+  "core/bmp.o",
+  "core/boot.o",
+  "core/pdata.o",
+  "core/usblink.o",
+  "core/usbcmd.o"
+ ],
+ "plugins": [
+  "plugins/studio.o",
+  "plugins/cassette.o",
+  "plugins/chords.o",
+  "plugins/garden.o",
+  "plugins/orbit.o",
+  "plugins/padrush.o"
+ ],
+ "hooks": [
+  {
+   "kind": "jump",
+   "offset": 380912,
+   "symbol": "ghost_entry",
+   "nop": false,
+   "note": "ui_dispatch_event entry (runtime 0x8003b530) -> ghost_entry",
+   "expect_len": 10,
+   "expect_sha256": "b9cd52d3401d1c0f617ee1ae8ae0ebd805a86f34fe60547f21cf834ddc01d842"
+  },
+  {
+   "kind": "jump",
+   "offset": 1721920,
+   "symbol": "ghost_tick_entry",
+   "nop": false,
+   "note": "ui_tick entry (runtime 0x80182b80) -> ghost_tick_entry",
+   "expect_len": 10,
+   "expect_sha256": "fb2ba6b1d5bf4563de98e68d53509e3cd19d837927c71aecac6a3c95817099d5"
+  },
+  {
+   "kind": "jump",
+   "offset": 562144,
+   "symbol": "ghost_midi_entry",
+   "nop": false,
+   "note": "cable-9 MIDI handler entry (runtime 0x80067920) -> ghost_midi_entry",
+   "expect_len": 10,
+   "expect_sha256": "0bf7db5b27dc98e2075c0dff0f1a84210aabeb717b1e029c472c97e78af54955"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103552,
+   "symbol": "ghost_cable_0",
+   "note": "061: comms handler table 0x800ebc00 entry 0 -> ghost_cable_0 (then stock 0x800665a8)",
+   "expect_len": 4,
+   "expect_sha256": "a9a15c9c46c78bc111d9847b0220ae7598066ab103fcfc50aa7afa8e69f8fa01"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103556,
+   "symbol": "ghost_cable_1",
+   "note": "061: comms handler table 0x800ebc00 entry 1 -> ghost_cable_1 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103560,
+   "symbol": "ghost_cable_2",
+   "note": "061: comms handler table 0x800ebc00 entry 2 -> ghost_cable_2 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103564,
+   "symbol": "ghost_cable_3",
+   "note": "061: comms handler table 0x800ebc00 entry 3 -> ghost_cable_3 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103568,
+   "symbol": "ghost_cable_4",
+   "note": "061: comms handler table 0x800ebc00 entry 4 -> ghost_cable_4 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103572,
+   "symbol": "ghost_cable_5",
+   "note": "061: comms handler table 0x800ebc00 entry 5 -> ghost_cable_5 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103576,
+   "symbol": "ghost_cable_6",
+   "note": "061: comms handler table 0x800ebc00 entry 6 -> ghost_cable_6 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103580,
+   "symbol": "ghost_cable_7",
+   "note": "061: comms handler table 0x800ebc00 entry 7 -> ghost_cable_7 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103584,
+   "symbol": "ghost_cable_8",
+   "note": "061: comms handler table 0x800ebc00 entry 8 -> ghost_cable_8 (then stock 0x80066278)",
+   "expect_len": 4,
+   "expect_sha256": "27803058f915e814e3b7679a5b9dc91c69fac10902db7c75cb619a82ed91c3a5"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 1103592,
+   "symbol": "ghost_cable_10",
+   "note": "061: comms handler table 0x800ebc00 entry 10 -> ghost_cable_10 (then stock 0x80066318)",
+   "expect_len": 4,
+   "expect_sha256": "0015d77458e868790e56362b470058c7e4033bf7d80611042e8aff8b20dda8ae"
+  },
+  {
+   "kind": "jump",
+   "offset": 595976,
+   "symbol": "ghost_flush_entry",
+   "nop": false,
+   "note": "display_flush entry (runtime 0x8006fd48) -> ghost_flush_entry (stub replays 12 B, returns to 0x8006fd54)",
+   "expect_len": 10,
+   "expect_sha256": "f1723866f33b12601e2d2007f1413fdcb68602639cf194ab43bb16b4d3187be0"
+  },
+  {
+   "kind": "jump",
+   "offset": 596118,
+   "symbol": "ghost_flushend_entry",
+   "nop": true,
+   "note": "end of display_flush (runtime 0x8006fdd6) -> ghost_flushend_entry (overlays, then sp_display_send)",
+   "expect_len": 12,
+   "expect_sha256": "70550f98e56bc2c16b5b6ad25416f65663a83356433306a064c007f5cfa2271f"
+  },
+  {
+   "kind": "bytes",
+   "offset": 146736,
+   "write": "c8f26330",
+   "note": "stock heap start 0x8353a30c -> 0x8363a30c (runtime 0x80002270 movt r0)",
+   "expect_len": 4,
+   "expect_sha256": "af798dae48badc2ef6b2bdf5de0b737e4f1bce40b389e66277a5dc7fbb942571"
+  },
+  {
+   "kind": "bytes",
+   "offset": 1748,
+   "write": "0c2b3503",
+   "note": "scatter zero-fill 0x802e7800 size +0x100000: zeroes Ghost RAM at every boot",
+   "expect_len": 4,
+   "expect_sha256": "925bc41937cbdf59112d5360a2bb0b272b931f12ce14b2783e65f7d5f92dcf1e"
+  },
+  {
+   "kind": "word_thumb",
+   "offset": 2386428,
+   "symbol": "ghost_boot_draw",
+   "note": "boot screen vtable 0x80224ee4 slot 0x58 (stock draw 0x8013d8b8) -> ghost_boot_draw (Settings > General > Animation: None / Ghost / Roland)",
+   "expect_len": 4,
+   "expect_sha256": "f54f559b84e905f61e61e422500603db7d431577378e9511bcac50c48245ca2f"
+  },
+  {
+   "kind": "jump",
+   "offset": 825456,
+   "symbol": "ghost_led_entry",
+   "nop": false,
+   "note": "stock led_apply entry (runtime 0x800a7db0) -> ghost_led_entry",
+   "expect_len": 10,
+   "expect_sha256": "dcec9a58e909524ab25c0bcaf7383aa106c30d0c421ceb1ff6873b8e21445758"
+  },
+  {
+   "kind": "jump",
+   "offset": 59840,
+   "symbol": "ghost_idle_entry",
+   "nop": false,
+   "note": "kernel knl_low_pow (ITCM 0xe2d0) -> ghost_idle_entry",
+   "expect_len": 10,
+   "expect_sha256": "49091d69108aedda4222cbb03974a83f2505f1fc9251f1d084a788010fdfbc26"
+  },
+  {
+   "kind": "audio_site",
+   "offset": 118344,
+   "symbol": "ghost_audio_vec",
+   "note": "stock render oscillator call (ITCM 0x1c758) -> *ghost_audio_vec (mix, render sp)",
+   "expect_len": 18,
+   "expect_sha256": "2840dd03107a03c8590a0fc1ad19bd7416b2976aefd05db7792d1658e6db7364"
+  },
+  {
+   "kind": "jump",
+   "offset": 403456,
+   "symbol": "ghost_cdc_entry",
+   "nop": true,
+   "note": "066: stock USB CDC receive handler 0x80040d40 -> ghost_cdc_entry",
+   "expect_len": 12,
+   "expect_sha256": "e79e92b2eef888176f71ff000fc3086772a9168cc9bf9623ab85cdd4e43bdbfa"
+  },
+  {
+   "kind": "bytes",
+   "offset": 2485304,
+   "write": "53413031",
+   "note": "Version string '5.52' -> 'SA01'",
+   "expect_len": 4,
+   "expect_sha256": "8bea5d83866544f0087575aee81343db66267adb0b457202580ae59a8f2588e9"
+  }
+ ],
+ "release": "snapshot-alpha-01",
+ "released": "2026-12-14",
+ "core_pack": "ghost-os.gpack.gz"
+}

@@ -1,0 +1,72 @@
+# Builds the Companion app for macOS (Apple Silicon + Intel), Windows and Linux, and attaches the
+# installers to the release of the tag (a pre-release). Push a tag named after the snapshot:
+#   git tag SA01 && git push origin SA01
+# or run it by hand (Actions > Companion app > Run workflow) with an existing tag.
+name: Companion app
+
+on:
+  push:
+    tags: ["SA*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Snapshot tag to build and release (e.g. SA01)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --target universal-apple-darwin
+          - os: windows-latest
+            args: ""
+          - os: ubuntu-22.04
+            args: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev libudev-dev
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: companion-app/src-tauri -> target
+
+      - name: Front-end dependencies
+        working-directory: companion-app
+        run: npm install
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: companion-app
+          tauriScript: npm run tauri
+          args: ${{ matrix.args }}
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: "Ghost OS ${{ inputs.tag || github.ref_name }}"
+          releaseBody: |
+            Companion app for Ghost OS ${{ inputs.tag || github.ref_name }}. Build your firmware on the patcher: https://azzerial.github.io/ghost-os-snapshots/
+            What's new: see CHANGELOG.md. The app isn't signed: see the README for the first launch on macOS / Windows / Linux.
+          releaseDraft: false
+          prerelease: true

@@ -1,0 +1,46 @@
+name: Bug report
+description: Something doesn't work as it should (Ghost OS, a plugin, the patcher or the app)
+labels: [bug]
+body:
+  - type: input
+    id: snapshot
+    attributes:
+      label: Snapshot
+      description: Ghost menu > Settings > About (e.g. SA01)
+      placeholder: SA01
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Ghost menu, Studio, Orbit, Chords, Garden, Cassette, Pad Rush, Patcher page, Companion app, Installing / going back]
+    validations:
+      required: true
+  - type: input
+    id: plugins
+    attributes:
+      label: Plugins built in
+      placeholder: all / studio, orbit, ...
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      placeholder: "1. ...\n2. ..."
+  - type: input
+    id: computer
+    attributes:
+      label: Computer and browser / app version (patcher or app problems)
+      placeholder: macOS 15, Chrome 131 / app 0.1.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The app's Logs tab (developer mode) or the plugin's log.txt. Drag files here.
+      render: text
