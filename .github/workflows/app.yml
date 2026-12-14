@@ -1,12 +1,15 @@
 # Builds the Companion app for macOS (Apple Silicon + Intel), Windows and Linux, and attaches the
-# installers to the release of the tag (a pre-release). Push a tag named after the snapshot:
-#   git tag SA01 && git push origin SA01
-# or run it by hand (Actions > Companion app > Run workflow) with an existing tag.
+# installers to the release of the snapshot (a pre-release, its tag made here if needed). Either
+#   git tag SA01 && git push origin SA01            (a tag)
+#   git push origin main:release/SA01               (a branch release/<snapshot>: the release is
+#                                                    tagged on that branch's commit)
+# or run it by hand (Actions > Companion app > Run workflow) with a tag name.
 name: Companion app
 
 on:
   push:
     tags: ["SA*"]
+    branches: ["release/SA*"]
   workflow_dispatch:
     inputs:
       tag:
@@ -29,7 +32,13 @@ jobs:
           - os: ubuntu-22.04
             args: ""
     runs-on: ${{ matrix.os }}
+    env:
+      SNAPSHOT: ${{ inputs.tag || github.ref_name }}
     steps:
+      - name: Snapshot name
+        shell: bash
+        run: echo "SNAPSHOT=${SNAPSHOT#release/}" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag || github.ref }}
@@ -63,10 +72,10 @@ jobs:
           projectPath: companion-app
           tauriScript: npm run tauri
           args: ${{ matrix.args }}
-          tagName: ${{ inputs.tag || github.ref_name }}
-          releaseName: "Ghost OS ${{ inputs.tag || github.ref_name }}"
+          tagName: ${{ env.SNAPSHOT }}
+          releaseName: "Ghost OS ${{ env.SNAPSHOT }}"
           releaseBody: |
-            Companion app for Ghost OS ${{ inputs.tag || github.ref_name }}. Build your firmware on the patcher: https://azzerial.github.io/ghost-os-snapshots/
+            Companion app for Ghost OS ${{ env.SNAPSHOT }}. Build your firmware on the patcher: https://azzerial.github.io/ghost-os-snapshots/
             What's new: see CHANGELOG.md. The app isn't signed: see the README for the first launch on macOS / Windows / Linux.
           releaseDraft: false
           prerelease: true
